@@ -1,0 +1,56 @@
+﻿@using Quize6.BLL.Dtos.Products;
+@using Quize6.BLL.Dtos.Category;
+@using Quize6.BLL.Services.Category;
+
+@{
+    ViewData["Title"] = "Creation";
+}
+
+<h1>Creation</h1>
+
+@model ProductCreationDto
+@{
+    ViewData["Title"] = "Create";
+
+}
+@inject  ICategoryService catgservice;
+@{
+    var departmentData = new SelectList(catgservice.GetAll(), nameof(CategoryDto.Id), nameof(CategoryDto.Name));
+}
+<div class="row justify-content-center align-content-center mt-3">
+    <h1 class="col-8 my-4">Create Employee</h1>
+    <form method="post" asp-controller="Product" asp-action="Creation" class=" row col-8" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly"></div>
+        <div class="form-group mb-3 col-6">
+            <label class="form-label" asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3 col-6">
+            <label class="form-label" asp-for="Price"></label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3 col-6">
+            <label class="form-label" asp-for="Quentity"></label>
+            <input asp-for="Quentity" class="form-control" />
+            <span asp-validation-for="Quentity" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3 col-6">
+            <label class="form-label" asp-for="CatgId"></label>
+            <select asp-for="CatgId" asp-items="@departmentData"
+                    class="form-control">
+                <option value="">Select Department Type</option>
+            </select>
+            <span asp-validation-for="CatgId" class="text-danger"></span>
+        </div>
+        <!--CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC-->
+       
+
+        <div class="mt-4 m-auto">
+            <input class="btn btn-primary" type="submit" value="Save" />
+            <a asp-controller="Product" asp-action="Creation" class="btn btn-outline-dark">Back to list</a>
+        </div>
+    </form>
+</div>
+

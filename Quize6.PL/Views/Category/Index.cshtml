@@ -1,0 +1,13 @@
+﻿@using Quize6.BLL.Dtos.Category;
+
+@model IEnumerable<CategoryDto>;
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+@foreach(var item in Model)
+{
+<h5>@item.Name</h5>
+}
